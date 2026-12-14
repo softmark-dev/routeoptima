@@ -1,0 +1,51 @@
+{
+  "stats": [
+    {
+      "method": "GA",
+      "runs": 100,
+      "valid": 100,
+      "paired": 100,
+      "meanKm": 155.5387382456614,
+      "meanSaving": 74.45635649247092,
+      "scenarioMean": 74.45635649247089,
+      "ciLow": 69.272148154559,
+      "ciHigh": 79.64056483038277,
+      "medianMs": 1.1609389999998712,
+      "p95Ms": 3.013764999999694,
+      "meanLocalMoves": 0
+    },
+    {
+      "method": "ACO",
+      "runs": 100,
+      "valid": 100,
+      "paired": 100,
+      "meanKm": 155.1221152849452,
+      "meanSaving": 74.60312239671106,
+      "scenarioMean": 74.60312239671103,
+      "ciLow": 69.55240878618605,
+      "ciHigh": 79.65383600723601,
+      "medianMs": 21.099266,
+      "p95Ms": 52.293579000000136,
+      "meanLocalMoves": 0
+    },
+    {
+      "method": "Hybrid",
+      "runs": 100,
+      "valid": 100,
+      "paired": 100,
+      "meanKm": 154.89866896148112,
+      "meanSaving": 74.62839805450717,
+      "scenarioMean": 74.62839805450714,
+      "ciLow": 69.56105228296524,
+      "ciHigh": 79.69574382604905,
+      "medianMs": 14.24434400000007,
+      "p95Ms": 32.08332500000006,
+      "meanLocalMoves": 24.41
+    }
+  ],
+  "pairedHybridVsACO": {
+    "n": 100,
+    "mean": 0.12303954597875624
+  },
+  "baselineFailures": 0
+}

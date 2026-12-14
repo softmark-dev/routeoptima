@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="RouteOptima sustainable transport research prototype" name="description"/>
+  <title>
+   RouteOptima — Sustainable mobility lab
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <nav aria-label="Main navigation">
+    <a class="brand" href="#home">
+     <span class="mark">
+      ↗
+     </span>
+     RouteOptima
+    </a>
+    <div class="links">
+     <a href="#planner">
+      Route planner
+     </a>
+     <a href="#research">
+      Research
+     </a>
+     <a href="#impact">
+      Impact
+     </a>
+     <a href="#about">
+      About
+     </a>
+    </div>
+   </nav>
+  </header>
+  <main>
+   <section class="hero" id="home">
+    <div>
+     <div class="eyebrow">
+      Grade 12 · MoldSEF / Infomatrix project
+     </div>
+     <h1>
+      Less distance.
+      <br/>
+      More impact.
+     </h1>
+     <p>
+      Plan smarter school transport. Compare routing algorithms, verify passenger capacity and pickup windows, and explore the economic and environmental impact of every route.
+     </p>
+     <a class="btn" href="#planner">
+      Explore the route planner →
+     </a>
+     <div class="tags">
+      <span class="tag">
+       SDG 11 · Sustainable cities
+      </span>
+      <span class="tag">
+       SDG 12 · Resources
+      </span>
+      <span class="tag">
+       SDG 13 · Climate
+      </span>
+     </div>
+    </div>
+    <svg aria-label="Illustrative transport route network" viewBox="0 0 400 300">
+     <defs>
+      <pattern height="34" id="grid" patternUnits="userSpaceOnUse" width="34">
+       <path d="M34 0H0V34" fill="none" opacity=".09" stroke="#fff">
+       </path>
+      </pattern>
+     </defs>
+     <rect fill="#21483b" height="300" rx="20" width="400">
+     </rect>
+     <rect fill="url(#grid)" height="300" rx="20" width="400">
+     </rect>
+     <path d="M200 150L80 66 42 132 92 222 200 150" fill="none" stroke="#c9e788" stroke-linejoin="round" stroke-width="4">
+     </path>
+     <path d="M200 150L240 48 340 69 360 151 200 150" fill="none" stroke="#88bdf7" stroke-linejoin="round" stroke-width="4">
+     </path>
+     <path d="M200 150L162 242 249 261 319 221 200 150" fill="none" stroke="#f3be75" stroke-linejoin="round" stroke-width="4">
+     </path>
+     <g fill="#c9e788">
+      <circle cx="80" cy="66" r="7">
+      </circle>
+      <circle cx="42" cy="132" r="7">
+      </circle>
+      <circle cx="92" cy="222" r="7">
+      </circle>
+     </g>
+     <g fill="#88bdf7">
+      <circle cx="240" cy="48" r="7">
+      </circle>
+      <circle cx="340" cy="69" r="7">
+      </circle>
+      <circle cx="360" cy="151" r="7">
+      </circle>
+     </g>
+     <g fill="#f3be75">
+      <circle cx="162" cy="242" r="7">
+      </circle>
+      <circle cx="249" cy="261" r="7">
+      </circle>
+      <circle cx="319" cy="221" r="7">
+      </circle>
+     </g>
+     <rect fill="white" height="26" rx="6" width="26" x="187" y="137">
+     </rect>
+     <text fill="#173b30" font-size="12" font-weight="bold" text-anchor="middle" x="200" y="154">
+      D
+     </text>
+    </svg>
+   </section>
+   <section id="planner">
+    <div class="heading">
+     <div>
+      <div class="eyebrow">
+       01 / Product
+      </div>
+      <h2>
+       Route planner
+      </h2>
+      <p class="muted">
+       Optimize a simulated school pickup network or import your own local coordinates.
+      </p>
+     </div>
+     <button class="secondary" id="example">
+      Download example CSV
+     </button>
+    </div>
+    <div class="layout">
+     <aside class="card controls">
+      <h3>
+       Configure your fleet
+      </h3>
+      <label for="size">
+       Demo scenario size
+      </label>
+      <select id="size">
+       <option>
+        25
+       </option>
+       <option selected="">
+        50
+       </option>
+       <option>
+        100
+       </option>
+       <option>
+        150
+       </option>
+       <option>
+        200
+       </option>
+      </select>
+      <div class="fields">
+       <div>
+        <label for="fleet">
+         Max vehicles
+        </label>
+        <input id="fleet" max="50" min="1" type="number"/>
+       </div>
+       <div>
+        <label for="cap">
+         Capacity / vehicle
+        </label>
+        <input id="cap" min="1" type="number"/>
+       </div>
+       <div>
+        <label for="speed">
+         Speed (km/h)
+        </label>
+        <input id="speed" min="1" type="number"/>
+       </div>
+       <div>
+        <label for="horizon">
+         Shift (min)
+        </label>
+        <input id="horizon" min="1" type="number"/>
+       </div>
+       <div>
+        <label for="seed">
+         Random seed
+        </label>
+        <input id="seed" type="number" value="42"/>
+       </div>
+       <div>
+        <label for="budget">
+         Candidate budget
+        </label>
+        <input id="budget" max="500" min="2" type="number" value="60"/>
+       </div>
+      </div>
+      <label for="method">
+       Algorithm
+      </label>
+      <select id="method">
+       <option value="Hybrid">
+        Adaptive ACO + 2-opt
+       </option>
+       <option value="ACO">
+        Ant colony optimization
+       </option>
+       <option value="GA">
+        Genetic algorithm
+       </option>
+       <option value="Nearest">
+        Nearest neighbor
+       </option>
+       <option value="Baseline">
+        Input-order baseline
+       </option>
+      </select>
+      <label for="file">
+       Import stops CSV
+      </label>
+      <input accept=".csv,text/csv" id="file" type="file"/>
+      <p class="fine">
+       Coordinates in km relative to depot (0,0); times in minutes from shift start. Plain comma-separated fields, no quoted fields. Data stays in this browser.
+      </p>
+      <div class="actions">
+       <button id="run">
+        Optimize routes
+       </button>
+       <button class="secondary" id="reset">
+        Reset demo
+       </button>
+       <button class="secondary" id="export">
+        Export current route CSV
+       </button>
+      </div>
+      <p class="error" id="error" role="alert">
+      </p>
+     </aside>
+     <div>
+      <div class="stats">
+       <div class="metric">
+        <span>
+         Input-order distance
+        </span>
+        <strong id="baseKm">
+         —
+        </strong>
+        <span id="baseStatus">
+         km
+        </span>
+       </div>
+       <div class="metric">
+        <span>
+         Selected plan distance
+        </span>
+        <strong id="optKm">
+         —
+        </strong>
+        <span id="methodLabel">
+         km
+        </span>
+       </div>
+       <div class="metric">
+        <span>
+         Distance reduction
+        </span>
+        <strong class="accent" id="saving">
+         —
+        </strong>
+        <span>
+         vs input-order plan
+        </span>
+       </div>
+      </div>
+      <div class="card">
+       <div class="maphead">
+        <div>
+         <h3 style="margin:0">
+          Fleet network
+         </h3>
+         <small id="scenarioLabel">
+          Synthetic scenario
+         </small>
+        </div>
+        <span class="badge" id="validity" role="status">
+         —
+        </span>
+       </div>
+       <svg aria-label="Calculated vehicle routes in a schematic coordinate map" class="map" id="map" role="img" viewBox="0 0 680 400">
+       </svg>
+       <div class="legend" id="legend">
+       </div>
+       <p class="fine">
+        Schematic Euclidean map; straight lines are not actual driving directions. All vehicles depart from and return to the depot.
+       </p>
+       <div class="notice" id="validationText">
+       </div>
+       <div class="tablewrap">
+        <table>
+         <thead>
+          <tr>
+           <th>
+            Vehicle
+           </th>
+           <th>
+            Stops
+           </th>
+           <th>
+            Load
+           </th>
+           <th>
+            Distance
+           </th>
+           <th>
+            Return
+           </th>
+          </tr>
+         </thead>
+         <tbody id="routes">
+         </tbody>
+        </table>
+       </div>
+       <details>
+        <summary>
+         Inspect pickup order and arrival times
+        </summary>
+        <div class="tablewrap">
+         <table>
+          <thead>
+           <tr>
+            <th>
+             Vehicle
+            </th>
+            <th>
+             Stop
+            </th>
+            <th>
+             Arrival (min)
+            </th>
+           </tr>
+          </thead>
+          <tbody id="visits">
+          </tbody>
+         </table>
+        </div>
+       </details>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="research">
+    <div class="heading">
+     <div>
+      <div class="eyebrow">
+       02 / Scientific evidence
+      </div>
+      <h2>
+       Research laboratory
+      </h2>
+      <p class="muted">
+       300 executed runs · 20 synthetic scenarios · 5 seeds · 3 methods · 60 evaluated candidates per run.
+      </p>
+     </div>
+     <button class="secondary" id="downloadBench">
+      Download raw results CSV
+     </button>
+    </div>
+    <div class="researchtop">
+     <div class="card">
+      <h3>
+       Research hypothesis
+      </h3>
+      <p>
+       Adaptive ACO with stagnation-triggered 2-opt will reduce distance by at least 18% compared with input-order routing while maintaining all hard constraints.
+      </p>
+      <p class="fine">
+       Separate exploratory comparison: does adaptive local search improve on ordinary ACO?
+      </p>
+     </div>
+     <div class="card">
+      <h3>
+       What the experiment supports
+      </h3>
+      <p id="finding">
+      </p>
+      <p class="fine">
+       The baseline is a deliberately unoptimized synthetic input order, not an actual school bus route. Real-world savings and scientific novelty are unverified.
+      </p>
+     </div>
+    </div>
+    <div class="chartrow">
+     <div class="card">
+      <h3>
+       Mean distance reduction
+      </h3>
+      <p class="fine">
+       Relative to input-order baseline; higher is better.
+      </p>
+      <div class="bars" id="savingBars">
+      </div>
+     </div>
+     <div class="card">
+      <h3>
+       Runtime per run
+      </h3>
+      <p class="fine">
+       Median milliseconds, measured in Node.js; lower is faster. Equal candidate budget, not equal wall-clock time.
+      </p>
+      <div class="bars" id="timeBars">
+      </div>
+     </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+     <h3>
+      Experimental results
+     </h3>
+     <div class="tablewrap">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          Method
+         </th>
+         <th>
+          Valid runs
+         </th>
+         <th>
+          Mean reduction
+         </th>
+         <th>
+          95% CI*
+         </th>
+         <th>
+          vs nearest
+         </th>
+         <th>
+          Median ms
+         </th>
+         <th>
+          P95 ms
+         </th>
+        </tr>
+       </thead>
+       <tbody id="benchRows">
+       </tbody>
+      </table>
+     </div>
+     <p class="fine">
+      *Approximate t interval across 20 scenario-level means (5 seeds averaged per scenario). Synthetic scenarios are exploratory, not a representative population. No accuracy/confusion matrix: this is a constrained optimization task.
+     </p>
+     <h3>
+      Methodology and limitations
+     </h3>
+     <p class="method">
+      GA uses tournament selection, ordered crossover and reversal mutation. ACO samples feasible stops using distance and pheromones. Hybrid alternates ACO construction with sampled within-route reversals after four non-improving candidates. All methods start from the better of the input-order and nearest-neighbor baselines. A separate route replay checks capacity, windows, depot return, fleet limit, and exact stop coverage. Candidate budgets match; computational work per candidate differs.
+     </p>
+     <p class="fine" id="environment">
+     </p>
+    </div>
+   </section>
+   <section id="impact">
+    <div class="eyebrow">
+     03 / Economics &amp; environment
+    </div>
+    <h2>
+     Translate distance into impact
+    </h2>
+    <p class="muted">
+     A transparent financial model. Inputs are assumptions; results are estimates, not field measurements.
+    </p>
+    <div class="impact">
+     <div class="card">
+      <h3>
+       Model assumptions
+      </h3>
+      <button class="secondary" id="usePlan">
+       Use current feasible route comparison
+      </button>
+      <div class="fields">
+       <div>
+        <label for="daily">
+         Baseline fleet km/day
+        </label>
+        <input id="daily" min="0" type="number" value="400"/>
+       </div>
+       <div>
+        <label for="pct">
+         Distance reduction (%)
+        </label>
+        <input id="pct" max="100" min="0" type="number" value="18"/>
+       </div>
+       <div>
+        <label for="days">
+         Operating days/year
+        </label>
+        <input id="days" max="365" min="1" type="number" value="180"/>
+       </div>
+       <div>
+        <label for="fuel">
+         Fuel L/100 km
+        </label>
+        <input id="fuel" min="0" type="number" value="10"/>
+       </div>
+       <div>
+        <label for="price">
+         Fuel price MDL/L
+        </label>
+        <input id="price" min="0" type="number" value="23"/>
+       </div>
+       <div>
+        <label for="initial">
+         Initial cost (MDL)
+        </label>
+        <input id="initial" min="0" type="number" value="2500"/>
+       </div>
+       <div>
+        <label for="annual">
+         Annual operating cost (MDL)
+        </label>
+        <input id="annual" min="0" type="number" value="600"/>
+       </div>
+       <div>
+        <label for="factor">
+         CO₂ kg/L (assumed)
+        </label>
+        <input id="factor" min="0" step="0.01" type="number" value="2.68"/>
+       </div>
+      </div>
+      <p class="error" id="impactError" role="alert">
+      </p>
+     </div>
+     <div class="card result">
+      <div class="eyebrow">
+       Estimated annual net savings
+      </div>
+      <strong id="net">
+       —
+      </strong>
+      <div class="resultgrid">
+       <div>
+        <small>
+         Distance avoided
+        </small>
+        <strong id="avoided">
+         —
+        </strong>
+       </div>
+       <div>
+        <small>
+         Fuel avoided
+        </small>
+        <strong id="liters">
+         —
+        </strong>
+       </div>
+       <div>
+        <small>
+         Direct CO₂ avoided
+        </small>
+        <strong id="co2">
+         —
+        </strong>
+       </div>
+       <div>
+        <small>
+         Simple payback
+        </small>
+        <strong id="payback">
+         —
+        </strong>
+       </div>
+       <div>
+        <small>
+         First-year ROI
+        </small>
+        <strong id="roi">
+         —
+        </strong>
+       </div>
+       <div>
+        <small>
+         Gross fuel savings
+        </small>
+        <strong id="gross">
+         —
+        </strong>
+       </div>
+      </div>
+      <p class="fine">
+       ROI = (gross fuel savings − annual operating cost − initial cost) / initial cost. No monetization of emissions, driver time or maintenance savings.
+      </p>
+     </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+     <h3>
+      Commercial comparison
+     </h3>
+     <p>
+      RouteOptima runs locally with no license or hosting charge for this prototype.
+      <a href="https://optimoroute.com/pricing/" rel="noopener" target="_blank">
+       OptimoRoute
+      </a>
+      gives a $49/driver/month Pro pricing example: $490/month or $5,880/year for 10 drivers before taxes or discounts. Commercial features (road-network routing, tracking and support) are not equivalent to this prototype. Initial and annual costs above are illustrative, not supplier quotes.
+     </p>
+    </div>
+   </section>
+   <section id="about">
+    <div class="eyebrow">
+     04 / Sustainable development
+    </div>
+    <h2>
+     Three goals, one practical problem
+    </h2>
+    <div class="goalgrid">
+     <div class="card goal">
+      <div class="num">
+       11
+      </div>
+      <h3>
+       Sustainable cities
+      </h3>
+      <p>
+       Target 11.2: support sustainable transport planning.
+      </p>
+     </div>
+     <div class="card goal">
+      <div class="num">
+       12
+      </div>
+      <h3>
+       Responsible consumption
+      </h3>
+      <p>
+       Target 12.2: more efficient use of fuel and resources.
+      </p>
+     </div>
+     <div class="card goal">
+      <div class="num">
+       13
+      </div>
+      <h3>
+       Climate action
+      </h3>
+      <p>
+       Estimate direct fuel-related emissions avoided; not a measured climate impact.
+      </p>
+     </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+     <h3>
+      Transparency and sources
+     </h3>
+     <p>
+      Deterministic heuristics and seeded stochastic search, no external AI service or personal data required. Generative AI assisted prototype development and documentation; students must independently review, reproduce and disclose their contributions. No claim of a field trial or peer-reviewed novelty is made.
+     </p>
+     <p class="fine">
+      <a href="https://sdgs.un.org/goals/goal11">
+       UN SDG 11
+      </a>
+      ·
+      <a href="https://sdgs.un.org/goals/goal12">
+       UN SDG 12
+      </a>
+      ·
+      <a href="https://sdgs.un.org/goals/goal13">
+       UN SDG 13
+      </a>
+      ·
+      <a href="https://www.sintef.no/projectweb/top/vrptw/100-customers/">
+       SINTEF / Solomon benchmarks (future external validation)
+      </a>
+      ·
+      <a href="https://link.springer.com/article/10.1007/s40747-021-00401-1">
+       Hybrid ACO prior art
+      </a>
+      ·
+      <a href="https://www.mdpi.com/2079-9292/14/4/647">
+       GA / ACO prior art
+      </a>
+     </p>
+    </div>
+   </section>
+   <footer>
+    RouteOptima · Student research prototype · Offline-first · No live road navigation
+   </footer>
+  </main>
+  <script src="engine.js">
+  </script>
+  <script src="results.js">
+  </script>
+  <script src="app.js">
+  </script>
+ </body>
+</html>
